@@ -46,7 +46,7 @@ Técnicas:
 
 
 
-## Creación del archivo AGENTS.md [PLANTILLA_BUENA]
+## Creación del archivo AGENTS.md [PLANTILLA_BUENA] [<HARNESS ENGINEERING>] 
 \init (<<te crea el propio archivo>>)
 
 
@@ -290,3 +290,19 @@ porqué) y errores a evitar.
 - Si algo se convierte en una regla permanente, propón moverlo a `AGENTS.md` en lugar de
 dejarlo en la memoria.
 - No guardes nunca datos sensibles (claves, tokens, datos personales).
+
+
+
+# ==Promp de ejemplo para el modo Plan [MoureDev]==
+Quiero añadir la "mejor racha": la racha más larga que he conseguido nunca, mostrada junto a la racha actual.
+
+Antes de escribir el código, prepárame un plan con:
+1. Cómo vas a calcular la mejor racha a partir de las sesiones guardadas, respetando las reglas de fechas y racha de AGENTS.md.
+2. Qué archivos vas a modificar y qué cambia en cada uno.
+3. Los casos límite y las dudas que debo recibir yo antes de empezar.
+4. Qué actualizarías en AGENTS.md y en MEMORY.md
+
+#
+
+
+`FINAL DEL DÍA 1`
