@@ -46,7 +46,7 @@ Técnicas:
 
 
 
-## Creación del archivo AGENTS.md
+## Creación del archivo AGENTS.md [PLANTILLA_BUENA]
 \init (<<te crea el propio archivo>>)
 
 
@@ -168,10 +168,7 @@ dejarlo en la memoria.
 
 
 
-
-
-
-FIN DÍA 1: `(RECAP)`
+# FIN DÍA 1: `(¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡RECAP!!!!!!!!!!!!!!!!!!)`
 
 # AGENTS.md — [Nombre del proyecto]
 [Una o dos frases: qué es, para quién y cuál es su objetivo.]
@@ -206,7 +203,7 @@ datos…
 
 
 
-# ==(Caso del Curso Brais Moure [MoureDev])==
+# ==(Caso del Curso Brais Moure [MoureDev] + `Memoria & Límite adicional`)==
 # AGENTS.md — Diario de Estudio
 Web estática para registrar sesiones de estudio y motivarse viendo la racha de días
 seguidos. Proyecto didáctico: el código debe poder entenderlo alguien que empieza a
@@ -241,9 +238,19 @@ pero ayer sí, la racha sigue viva y se cuenta desde ayer.
 - Cambios pequeños y enfocados; no reescribas lo que ya funciona.
 - Al terminar, resume qué has cambiado y cualquier decisión que deba revisar.
 
+## Memoria
+- Al empezar, lee `MEMORY.md` para conocer el estado del proyecto y las decisiones
+tomadas.
+- Al terminar una tarea, actualízalo: estado actual, decisiones importantes (con su
+porqué) y errores a evitar.
+- Mantenlo breve (máximo ~50 líneas): resume o elimina lo que ya no aporte.
+- Si algo se convierte en una regla permanente, propón moverlo a `AGENTS.md` en lugar de
+dejarlo en la memoria.
+- No guardes nunca datos sensibles (claves, tokens, datos personales).
+
 ## Límites
 - ✅ Siempre: respetar las reglas de fechas y racha, mantener los textos en español.
-
+- ✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea.
 - ⚠ Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados.
 - 🚫 Nunca: añadir dependencias, frameworks o un paso de build.
 
@@ -269,3 +276,17 @@ sesiones.
 - (vacío por ahora)
 ## Próximos pasos
 - (vacío por ahora)
+
+
+# Adición a la sección `Límites` de AGENTS.md Y Apartado de `Memoria`
+✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea.
+
+# Memoria [AGENT.md]
+- Al empezar, lee `MEMORY.md` para conocer el estado del proyecto y las decisiones
+tomadas.
+- Al terminar una tarea, actualízalo: estado actual, decisiones importantes (con su
+porqué) y errores a evitar.
+- Mantenlo breve (máximo ~50 líneas): resume o elimina lo que ya no aporte.
+- Si algo se convierte en una regla permanente, propón moverlo a `AGENTS.md` en lugar de
+dejarlo en la memoria.
+- No guardes nunca datos sensibles (claves, tokens, datos personales).
