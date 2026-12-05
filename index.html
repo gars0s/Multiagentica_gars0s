@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Diario de Estudio</h1>
+    <section class="racha">
+      <h2>Racha actual</h2>
+      <p><span aria-hidden="true">🔥</span> <strong id="racha" aria-live="polite">0 días</strong></p>
+    </section>
+    <section>
+      <h2>Registrar una sesión</h2>
+      <form id="formulario">
+        <label>Fecha<input id="fecha" type="date" required></label>
+        <label>Tema<input id="tema" type="text" required></label>
+        <label>Minutos<input id="minutos" type="number" step="any" required></label>
+        <button>Guardar sesión</button>
+      </form>
+      <p id="aviso" role="alert"></p>
+    </section>
+    <section>
+      <h2>Sesiones de estudio</h2>
+      <p id="vacio">Todavía no has registrado ninguna sesión.</p>
+      <ul id="lista"></ul>
+    </section>
+  </main>
+</body>
+</html>
