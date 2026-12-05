@@ -15,8 +15,8 @@ programar.
 - Diseño limpio y responsive; cualquier pantalla nueva debe verse bien en el móvil.
 
 ## Datos
-- localStorage, clave `diario-estudio-sesiones`: array de `{ date: "AAAA-MM-DD", topic,
-minutes }`.
+- localStorage, clave `diarioDeEstudio.sesiones`: array de `{ fecha: "AAAA-MM-DD", tema,
+minutos }`.
 - Si cambias la forma de los datos, mantén compatibilidad con lo ya guardado o el usuario
 perderá sus sesiones.
 
@@ -26,6 +26,10 @@ Date("AAAA-MM-DD")`: se interpretan en UTC y desplazan el día.
 - Racha = días consecutivos con al menos 1 sesión que terminan hoy. Si hoy no hay sesión
 pero ayer sí, la racha sigue viva y se cuenta desde ayer.
 - Varias sesiones el mismo día cuentan como un solo día. Las fechas futuras no suman.
+- El total semanal suma los minutos de todas las sesiones desde el lunes local hasta
+  hoy, ambos incluidos, incluso si hay varias sesiones el mismo día.
+- El total mensual cuenta las fechas distintas con al menos una sesión desde el
+  primer día del mes local hasta hoy, ambos incluidos.
 
 ## Forma de trabajar
 - Haz solo lo que se pide: no añadas funcionalidades por tu cuenta.
@@ -51,4 +55,4 @@ dejarlo en la memoria.
 ## Verificación
 - No hay tests ni lint. Probar abriendo `index.html` en el navegador.
 - Para empezar de cero: DevTools → Application → Local Storage → borrar la clave
-`diario-estudio-sesiones`
+`diarioDeEstudio.sesiones`

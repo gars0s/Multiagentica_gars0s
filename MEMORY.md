@@ -1,11 +1,15 @@
 # MEMORY.md — Diario de Estudio
 Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo que ya no aporte.
 ## Estado actual
-- v1 funcionando: registrar sesiones (fecha, tema, minutos), racha actual y lista de sesiones.
+- El diario permite registrar sesiones (fecha, tema, minutos) y muestra la racha actual,
+  los minutos estudiados esta semana, los días estudiados este mes y la lista de sesiones.
 - Datos en localStorage.
 ## Decisiones (y por qué)
 - Sin backend ni dependencias: cualquiera debe poder abrirlo con doble clic.
 - Fecha editable en el formulario: permite registrar días pasados y ver la racha crecer.
+- Los indicadores semanal y mensual se recalculan a partir del historial al guardar,
+  abrir o volver a la página y al cambiar de día. Así incluyen sesiones anotadas con
+  retraso sin guardar contadores aparte.
 ## Aprendizajes y errores a evitar
 - (vacío por ahora)
 ## Próximos pasos

@@ -15,9 +15,19 @@ section {
   padding: clamp(1rem, 4vw, 2rem);
   margin-bottom: 1rem;
 }
-.racha { color: white; background: #234e44; }
+.racha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  color: white;
+  background: #234e44;
+}
 .racha h2 { margin-bottom: .3rem; }
 .racha p { margin: 0; font-size: clamp(2.5rem, 8vw, 4rem); }
+#minutos-semana, #dias-mes {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
 form { display: grid; grid-template-columns: auto 1fr 7rem; gap: 1rem; }
 label { display: grid; gap: .4rem; min-width: 0; font-weight: 600; }
 input, button { padding: .7rem; border-radius: .5rem; font: inherit; }
@@ -40,5 +50,5 @@ li span, #vacio { color: #52635c; }
 #aviso:empty { margin: 0; }
 @media (max-width: 600px) {
   main { padding-top: 1.5rem; }
-  form { grid-template-columns: 1fr; }
+  form, .racha { grid-template-columns: 1fr; }
 }

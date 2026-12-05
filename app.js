@@ -6,6 +6,7 @@ const minutos = document.querySelector("#minutos");
 const aviso = document.querySelector("#aviso");
 const lista = document.querySelector("#lista");
 const formatoFecha = new Intl.DateTimeFormat("es", { dateStyle: "long" });
+const formatoTotal = new Intl.NumberFormat("es", { maximumSignificantDigits: 15 });
 
 function fechaLocal(dia) {
   const mes = String(dia.getMonth() + 1).padStart(2, "0");
@@ -30,9 +31,40 @@ function cargarSesiones() {
   return JSON.parse(localStorage.getItem(clave) || "[]");
 }
 
-function mostrarSesiones(sesiones) {
-  const racha = calcularRacha(sesiones, new Date());
+function calcularMinutosSemana(sesiones, hoy) {
+  const lunes = new Date(hoy);
+  // getDay() devuelve 0 para el domingo, que queda a seis días del lunes.
+  const diasDesdeLunes = (lunes.getDay() + 6) % 7;
+  lunes.setDate(lunes.getDate() - diasDesdeLunes);
+  const inicio = fechaLocal(lunes);
+  const fin = fechaLocal(hoy);
+
+  let total = 0;
+  for (const sesion of sesiones) {
+    if (sesion.fecha >= inicio && sesion.fecha <= fin) total += sesion.minutos;
+  }
+  return total;
+}
+
+function contarDiasEstudiadosMes(sesiones, hoy) {
+  const fin = fechaLocal(hoy);
+  const mes = fin.slice(0, 7);
+  const diasEstudiados = new Set();
+  for (const sesion of sesiones) {
+    if (sesion.fecha.startsWith(`${mes}-`) && sesion.fecha <= fin) {
+      diasEstudiados.add(sesion.fecha);
+    }
+  }
+  return diasEstudiados.size;
+}
+
+function mostrarSesiones(sesiones, hoy) {
+  const racha = calcularRacha(sesiones, hoy);
   document.querySelector("#racha").textContent = `${racha} ${racha === 1 ? "día" : "días"}`;
+  const totalSemana = calcularMinutosSemana(sesiones, hoy);
+  document.querySelector("#minutos-semana").textContent = `${formatoTotal.format(totalSemana)} min`;
+  const diasMes = contarDiasEstudiadosMes(sesiones, hoy);
+  document.querySelector("#dias-mes").textContent = `${diasMes} ${diasMes === 1 ? "día" : "días"}`;
   document.querySelector("#vacio").hidden = sesiones.length > 0;
   lista.replaceChildren();
 
@@ -50,11 +82,12 @@ function mostrarSesiones(sesiones) {
 }
 
 function actualizar() {
-  const hoy = fechaLocal(new Date());
-  if (!fecha.value || fecha.value === fecha.max) fecha.value = hoy;
-  fecha.max = hoy;
+  const hoy = new Date();
+  const fechaHoy = fechaLocal(hoy);
+  if (!fecha.value || fecha.value === fecha.max) fecha.value = fechaHoy;
+  fecha.max = fechaHoy;
   try {
-    mostrarSesiones(cargarSesiones());
+    mostrarSesiones(cargarSesiones(), hoy);
     aviso.textContent = "";
   } catch {
     aviso.textContent = "No se han podido leer las sesiones guardadas.";
@@ -81,7 +114,7 @@ formulario.addEventListener("submit", evento => {
   actualizar();
 });
 
-// Actualiza la racha también si el diario sigue abierto al cambiar de día.
+// Actualiza el resumen también si el diario sigue abierto al cambiar de día.
 function actualizarAlCambiarDeDia() {
   actualizar();
   const medianoche = new Date();
