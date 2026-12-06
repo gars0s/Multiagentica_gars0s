@@ -117,6 +117,67 @@ li span { font-size: .9rem; }
 #aviso { margin-bottom: 0; color: #983522; }
 #aviso:empty { margin: 0; }
 
+.study-map {
+  margin-top: 1.25rem;
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  border: 1px solid var(--linea);
+  border-radius: .25rem 1.25rem 1.25rem .25rem;
+  background: var(--papel);
+}
+.study-map h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); }
+.study-map-scroll { overflow-x: auto; padding: .3rem; }
+.study-map table { width: 100%; border-spacing: .3rem; }
+.study-map th {
+  padding: 0 .15rem;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--tinta-suave);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.study-map td { padding: 0; }
+.study-map button {
+  display: block;
+  width: 100%;
+  min-width: 2rem;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .2rem;
+}
+.study-map [data-level="none"] { background: #e7edf7; border-color: #9daac7; }
+.study-map [data-level="light"] { background: #c4d2f3; }
+.study-map [data-level="medium"] { background: #8da7e4; }
+.study-map [data-level="strong"] { background: #516eb1; }
+.study-map [data-level="maximum"] { background: var(--azul); }
+.study-map button[data-future] { background: transparent; border: 1px dashed #6e7ea1; }
+.study-map button[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--papel), 0 0 0 2px var(--tinta); }
+#heat-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: .75rem;
+}
+#heat-map-legend li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: 0;
+  border: 0;
+  font-size: .8rem;
+}
+.study-map-swatch {
+  width: .85rem;
+  height: .85rem;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: .15rem;
+}
+#heat-map-detail { max-width: 68ch; margin-bottom: 0; overflow-wrap: anywhere; }
+#heat-map-detail:empty { margin: 0; }
+#heat-map-error { color: #983522; }
+
 @media (max-width: 720px) {
   .cuaderno { grid-template-columns: 1fr; }
   .historial { border-left: 0; border-top: 1px solid var(--linea); }

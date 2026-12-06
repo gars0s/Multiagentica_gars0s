@@ -43,6 +43,18 @@
         <ul id="lista"></ul>
       </section>
     </div>
+    <section class="study-map" aria-labelledby="heat-map-title">
+      <h2 id="heat-map-title">Mapa de estudio</h2>
+      <p id="heat-map-error" role="alert" hidden></p>
+      <div id="heat-map-content" hidden>
+        <p>Consulta un día para ver sus minutos de estudio.</p>
+        <div class="study-map-scroll">
+          <table id="heat-map-table" aria-labelledby="heat-map-title"></table>
+        </div>
+        <ul id="heat-map-legend" aria-label="Niveles de intensidad"></ul>
+        <p id="heat-map-detail" role="status"></p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
