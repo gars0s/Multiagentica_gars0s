@@ -9,36 +9,40 @@
 </head>
 <body>
   <main>
-    <h1>Diario de Estudio</h1>
-    <section class="racha">
-      <div>
-        <h2>Racha actual</h2>
-        <p><span aria-hidden="true">🔥</span> <strong id="racha" aria-live="polite">0 días</strong></p>
+    <header class="portada">
+      <h1>Diario de Estudio</h1>
+      <div class="resumen">
+        <div class="racha">
+          <h2>Racha actual</h2>
+          <p><span aria-hidden="true">🔥</span> <strong id="racha" aria-live="polite">0 días</strong></p>
+        </div>
+        <div>
+          <h2>Minutos estudiados esta semana</h2>
+          <p><strong id="minutos-semana" aria-live="polite">0 min</strong></p>
+        </div>
+        <div>
+          <h2>Días estudiados este mes</h2>
+          <p><strong id="dias-mes" aria-live="polite">0 días</strong></p>
+        </div>
       </div>
-      <div>
-        <h2>Minutos estudiados esta semana</h2>
-        <p><strong id="minutos-semana" aria-live="polite">0 min</strong></p>
-      </div>
-      <div>
-        <h2>Días estudiados este mes</h2>
-        <p><strong id="dias-mes" aria-live="polite">0 días</strong></p>
-      </div>
-    </section>
-    <section>
-      <h2>Registrar una sesión</h2>
-      <form id="formulario">
-        <label>Fecha<input id="fecha" type="date" required></label>
-        <label>Tema<input id="tema" type="text" required></label>
-        <label>Minutos<input id="minutos" type="number" step="any" required></label>
-        <button>Guardar sesión</button>
-      </form>
-      <p id="aviso" role="alert"></p>
-    </section>
-    <section>
-      <h2>Sesiones de estudio</h2>
-      <p id="vacio">Todavía no has registrado ninguna sesión.</p>
-      <ul id="lista"></ul>
-    </section>
+    </header>
+    <div class="cuaderno">
+      <section class="registro">
+        <h2>Registrar una sesión</h2>
+        <form id="formulario">
+          <label class="tema">Tema<input id="tema" type="text" required></label>
+          <label>Fecha<input id="fecha" type="date" required></label>
+          <label>Minutos<input id="minutos" type="number" step="any" required></label>
+          <button type="submit">Guardar sesión</button>
+        </form>
+        <p id="aviso" role="alert"></p>
+      </section>
+      <section class="historial">
+        <h2>Sesiones de estudio</h2>
+        <p id="vacio">Aún no hay sesiones. Registra la primera para empezar tu diario.</p>
+        <ul id="lista"></ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>

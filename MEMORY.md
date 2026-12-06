@@ -10,6 +10,8 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - Los indicadores semanal y mensual se recalculan a partir del historial al guardar,
   abrir o volver a la página y al cambiar de día. Así incluyen sesiones anotadas con
   retraso sin guardar contadores aparte.
+- El diseño sigue la idea de un cuaderno: portada azul tinta con los indicadores y
+  dos páginas interiores, registro e historial, que se apilan en pantallas estrechas.
 ## Aprendizajes y errores a evitar
 - (vacío por ahora)
 ## Próximos pasos
