@@ -16,9 +16,25 @@
           <h2>Racha actual</h2>
           <p><span aria-hidden="true">🔥</span> <strong id="racha" aria-live="polite">0 días</strong></p>
         </div>
-        <div>
-          <h2>Minutos estudiados esta semana</h2>
-          <p><strong id="minutos-semana" aria-live="polite">0 min</strong></p>
+        <div class="weekly-summary">
+          <div>
+            <h2>Minutos estudiados esta semana</h2>
+            <p><strong id="minutos-semana" aria-live="polite">0 min</strong></p>
+          </div>
+          <div class="weekly-goal" id="weekly-goal" hidden>
+            <div role="status">
+              <p id="weekly-goal-progress"></p>
+              <p id="weekly-goal-reached"></p>
+            </div>
+            <p id="weekly-goal-read-error" role="status"></p>
+            <form id="weekly-goal-form" novalidate>
+              <label for="weekly-goal-minutes">Objetivo semanal (minutos)</label>
+              <input id="weekly-goal-minutes" type="text" inputmode="numeric"
+                     aria-describedby="weekly-goal-save-error" required>
+              <button type="submit">Guardar objetivo</button>
+            </form>
+            <p id="weekly-goal-save-error" role="alert"></p>
+          </div>
         </div>
         <div>
           <h2>Días estudiados este mes</h2>

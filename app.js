@@ -123,19 +123,145 @@ function calcularRacha(sesiones, hoy) {
   return racha;
 }
 
-function calcularMinutosSemana(sesiones, hoy) {
-  const lunes = new Date(hoy);
-  // getDay() devuelve 0 para el domingo, que queda a seis días del lunes.
-  const diasDesdeLunes = (lunes.getDay() + 6) % 7;
-  lunes.setDate(lunes.getDate() - diasDesdeLunes);
-  const inicio = fechaLocal(lunes);
-  const fin = fechaLocal(hoy);
+function getWeeklyTotal(sessions, today) {
+  if (!Array.isArray(sessions)) return null;
 
-  let total = 0;
-  for (const sesion of sesiones) {
-    if (sesion.fecha >= inicio && sesion.fecha <= fin) total += sesion.minutos;
+  const monday = new Date(today);
+  const daysSinceMonday = (monday.getDay() + 6) % 7;
+  monday.setDate(monday.getDate() - daysSinceMonday);
+  const startDate = fechaLocal(monday);
+  const endDate = fechaLocal(today);
+
+  const minutes = [];
+  for (const record of sessions) {
+    const session = normalizeHeatMapSession(record);
+    if (session && session.date >= startDate && session.date <= endDate) {
+      minutes.push(session.minutes);
+    }
   }
-  return total;
+  return sumDecimalMinutes(minutes);
+}
+
+function parseWeeklyGoal(raw) {
+  if (typeof raw !== "string") return null;
+  const match = /^\+?(\d*)(?:[.,](\d*))?(?:e([+-]?\d+))?$/i.exec(raw.trim());
+  if (!match) return null;
+
+  const [, integer, fraction = "", exponent = "0"] = match;
+  const digits = (integer + fraction).replace(/^0+/, "");
+  if (!digits) return null;
+
+  // The exponent moves the decimal point; the value itself stays as text.
+  const shift = Number(exponent);
+  if (!Number.isSafeInteger(shift)) return null;
+  const wholeLength = digits.length - fraction.length + shift;
+  const maximum = "9007199254740991";
+  if (wholeLength < 1 || wholeLength > maximum.length) return null;
+  if (/[1-9]/.test(digits.slice(wholeLength))) return null;
+
+  const goal = digits.slice(0, wholeLength).padEnd(wholeLength, "0");
+  return BigInt(goal) <= BigInt(maximum) ? goal : null;
+}
+
+const weeklyGoalKey = "diarioDeEstudio.objetivoSemanal";
+
+function readWeeklyGoal() {
+  try {
+    const raw = localStorage.getItem(weeklyGoalKey);
+    if (raw === null) return { status: "absent" };
+    const goal = parseWeeklyGoal(raw);
+    return goal === null ? { status: "unavailable" } : { status: "available", goal };
+  } catch {
+    return { status: "unavailable" };
+  }
+}
+
+function saveWeeklyGoal(raw) {
+  const goal = parseWeeklyGoal(raw);
+  if (goal === null) return { status: "invalid" };
+  try {
+    localStorage.setItem(weeklyGoalKey, goal);
+    return { status: "saved", goal };
+  } catch {
+    return { status: "failed" };
+  }
+}
+
+function isWeeklyGoalReached(total, goal) {
+  return BigInt(total.split(".")[0]) >= BigInt(goal);
+}
+
+function formatExactMinutes(value) {
+  return value.replace(".", ",");
+}
+
+function startWeeklyGoal(onSaved) {
+  const section = document.querySelector("#weekly-goal");
+  const form = document.querySelector("#weekly-goal-form");
+  const input = document.querySelector("#weekly-goal-minutes");
+  const totalElement = document.querySelector("#minutos-semana");
+  const progress = document.querySelector("#weekly-goal-progress");
+  const reached = document.querySelector("#weekly-goal-reached");
+  const readError = document.querySelector("#weekly-goal-read-error");
+  const saveError = document.querySelector("#weekly-goal-save-error");
+  let hasDraft = false;
+
+  function showMessage(element, message) {
+    if (element.textContent !== message) element.textContent = message;
+  }
+
+  function clearSaveError() {
+    showMessage(saveError, "");
+    input.removeAttribute("aria-invalid");
+  }
+
+  input.addEventListener("input", () => {
+    hasDraft = true;
+    clearSaveError();
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const result = saveWeeklyGoal(input.value);
+    if (result.status === "invalid") {
+      input.setAttribute("aria-invalid", "true");
+      showMessage(saveError, "Introduce un número entero entre 1 y 9 007 199 254 740 991 minutos.");
+    } else if (result.status === "failed") {
+      input.removeAttribute("aria-invalid");
+      showMessage(saveError, "No se ha podido guardar el objetivo semanal.");
+    } else {
+      hasDraft = false;
+      clearSaveError();
+      onSaved({ status: "available", goal: result.goal });
+      return;
+    }
+    hasDraft = true;
+  });
+
+  return function renderWeeklyGoal(total, goalState) {
+    const formattedTotal = total === null ? null : formatExactMinutes(total);
+    const goal = goalState.status === "available" ? goalState.goal : "";
+    showMessage(totalElement, formattedTotal === null
+      ? "Total semanal no disponible"
+      : `${formattedTotal} min`);
+
+    let progressMessage = "";
+    if (goal) {
+      const formattedGoal = formatExactMinutes(goal);
+      progressMessage = formattedTotal === null
+        ? `Objetivo: ${formattedGoal} minutos. Progreso no disponible.`
+        : `${formattedTotal} de ${formattedGoal} minutos`;
+    }
+    showMessage(progress, progressMessage);
+    showMessage(reached, goal && total !== null && isWeeklyGoalReached(total, goal)
+      ? "Objetivo alcanzado"
+      : "");
+    showMessage(readError, goalState.status === "unavailable"
+      ? "Objetivo semanal no disponible."
+      : "");
+    if (!hasDraft && input.value !== goal) input.value = goal;
+    section.hidden = false;
+  };
 }
 
 function contarDiasEstudiadosMes(sesiones, hoy) {
@@ -282,7 +408,7 @@ function startDiary() {
   const aviso = document.querySelector("#aviso");
   const lista = document.querySelector("#lista");
   const formatoFecha = new Intl.DateTimeFormat("es", { dateStyle: "long" });
-  const formatoTotal = new Intl.NumberFormat("es", { maximumSignificantDigits: 15 });
+  const renderWeeklyGoal = startWeeklyGoal(actualizar);
   const renderHeatMap = startHeatMap();
 
   function cargarSesiones() {
@@ -292,8 +418,6 @@ function startDiary() {
   function mostrarSesiones(sesiones, hoy) {
     const racha = calcularRacha(sesiones, hoy);
     document.querySelector("#racha").textContent = `${racha} ${racha === 1 ? "día" : "días"}`;
-    const totalSemana = calcularMinutosSemana(sesiones, hoy);
-    document.querySelector("#minutos-semana").textContent = `${formatoTotal.format(totalSemana)} min`;
     const diasMes = contarDiasEstudiadosMes(sesiones, hoy);
     document.querySelector("#dias-mes").textContent = `${diasMes} ${diasMes === 1 ? "día" : "días"}`;
     document.querySelector("#vacio").hidden = sesiones.length > 0;
@@ -312,7 +436,7 @@ function startDiary() {
     }
   }
 
-  function actualizar() {
+  function actualizar(goalState = readWeeklyGoal()) {
     const hoy = new Date();
     const fechaHoy = fechaLocal(hoy);
     if (!fecha.value || fecha.value === fecha.max) fecha.value = fechaHoy;
@@ -323,6 +447,7 @@ function startDiary() {
     } catch {
       // The browser may deny access to local storage.
     }
+    renderWeeklyGoal(getWeeklyTotal(sesiones, hoy), goalState);
     renderHeatMap(sesiones, hoy);
     if (sesiones === null) {
       aviso.textContent = "No se han podido leer las sesiones guardadas.";
@@ -365,8 +490,8 @@ function startDiary() {
     setTimeout(actualizarAlCambiarDeDia, medianoche.getTime() - Date.now());
   }
 
-  window.addEventListener("focus", actualizar);
-  window.addEventListener("storage", actualizar);
+  window.addEventListener("focus", () => actualizar());
+  window.addEventListener("storage", () => actualizar());
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) actualizar();
   });
