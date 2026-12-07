@@ -222,3 +222,8 @@ tasks.md, indica qué RF cubre y PÁRATE. No empieces T2.
 Recorre specs/001-heat-map/spec.md requisito por requisito. Para cada uno indica qué test lo cubre y el resultado de ejecutarlo. Los RF de interfaz que no se puedan testear con node --test, verifícalos con Chrome DevTools (incluida la vista móvil). Si algún RF no está cubierto o falla, dilo claramente. Después comprueba los criterios de finalización y dame un veredicto: ¿la spec está cumplida?
 
 `Nota: el paso de Clarificación puede realizarse nuevamente luego de los pasos 4 y 5 si algo no está claro.`
+
+
+> He establecido nuevos <commands> para utilizarlos en la creación de SDD's. 
+
+`TODOS beben de la skill: /sdd`
